@@ -1,0 +1,21 @@
+{
+  "name": "Week7 Assignment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Week 7 To-Do List REST API using Node.js, Express, MongoDB and Mongoose.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

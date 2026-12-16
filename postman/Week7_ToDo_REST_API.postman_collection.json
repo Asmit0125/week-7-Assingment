@@ -1,0 +1,29 @@
+{
+  "info": {
+    "_postman_id": "7e6a5f70-9f22-4a5b-8a7e-7d7f1e7a7007",
+    "name": "Week 7 - To-Do REST API",
+    "description": "The 11 required Week 7 API requests: CRUD, completed/pending filters, validation, not found, and development error handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Create a task (201)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Complete Database Assignment\",\n  \"description\": \"Prepare and submit the database practical\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-12-20\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 201 Created', function () { pm.response.to.have.status(201); });", "const result = pm.response.json();", "if (result.data && result.data._id) { pm.collectionVariables.set('taskId', result.data._id); }"] } }]
+    },
+    { "name": "2. Get all tasks (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "3. Get completed tasks (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?completed=true" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "4. Get pending tasks (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?completed=false" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "5. Get one task (200)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "6. Replace task using PUT (200)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Database Assignment\",\n  \"description\": \"Complete and submit the updated assignment\",\n  \"isCompleted\": true,\n  \"dueDate\": \"2026-12-25\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks/{{taskId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "7. Update selected data using PATCH (200)", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"isCompleted\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks/{{taskId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200 OK', function () { pm.response.to.have.status(200); });"] } }] },
+    { "name": "8. Delete task (204)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 204 No Content', function () { pm.response.to.have.status(204); });", "pm.test('Response body is empty', function () { pm.response.to.have.body(''); });"] } }] },
+    { "name": "9. Create task with invalid data (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"description\": \"Task without a title\",\n  \"isCompleted\": false\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/tasks" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 400 Bad Request', function () { pm.response.to.have.status(400); });"] } }] },
+    { "name": "10. Get non-existing task (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/507f1f77bcf86cd799439011" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 404 Not Found', function () { pm.response.to.have.status(404); });"] } }] },
+    { "name": "11. Trigger internal server error (500)", "request": { "method": "GET", "url": "{{baseUrl}}/api/dev/trigger-error" }, "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 500 Internal Server Error', function () { pm.response.to.have.status(500); });"] } }] }
+  ]
+}
